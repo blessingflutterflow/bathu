@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BATHU — Heritage '26</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0c12; --ink:#f3f5fa; --muted:#8b91a3;
+    --blue:#2b7bff; --teal:#19d4b4; --orange:#ff6a1a;
+    --disp:"Clash Display",system-ui,sans-serif;
+    --serif:"Fraunces",Georgia,serif;
+    --sans:"General Sans",system-ui,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--orange);color:#140a03}
+
+  /* ---------- intro / overture (doubles as loader) ---------- */
+  .intro{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:26px}
+  .intro svg{width:128px;height:128px;overflow:visible}
+  .intro .ipath{stroke-dasharray:420;stroke-dashoffset:420}
+  .intro .ilabel{font-size:12px;letter-spacing:.42em;text-transform:uppercase;color:var(--muted);opacity:0}
+  .intro .iload{position:absolute;bottom:42px;font-size:11px;letter-spacing:.3em;color:var(--muted);opacity:.6}
+
+  /* ---------- hero (pinned, scrubbed) ---------- */
+  .hero{position:relative;height:100vh;width:100%;overflow:hidden}
+  #seq{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .hero::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+    background:radial-gradient(120% 120% at 60% 45%, transparent 50%, rgba(5,6,10,.8) 100%),
+               linear-gradient(90deg, rgba(8,10,16,.78) 0%, rgba(8,10,16,0) 52%)}
+  .grain{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.45;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E")}
+
+  /* nav */
+  .nav{position:absolute;top:0;left:0;width:100%;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:24px 44px}
+  .lockup{display:flex;align-items:center;gap:13px}
+  .lockup img{width:38px;height:38px}
+  .lockup .wm{font-family:var(--disp);font-weight:600;font-size:22px;letter-spacing:.14em}
+  .nav-mid{display:flex;gap:32px;font-size:14px;font-weight:500;color:var(--muted)}
+  .nav-mid a{text-decoration:none;color:inherit;transition:color .2s}.nav-mid a:hover{color:var(--ink)}
+  .bag{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600;border:1px solid rgba(255,255,255,.16);padding:9px 17px;border-radius:100px}
+  .bag .dot{width:7px;height:7px;border-radius:50%;background:var(--orange)}
+  @media(max-width:860px){.nav-mid{display:none}.nav{padding:18px 22px}}
+
+  /* copy */
+  .copy{position:absolute;left:6vw;top:50%;transform:translateY(-50%);z-index:10;max-width:min(44vw,540px)}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--teal);font-weight:600;margin-bottom:24px}
+  .eyebrow .pulse{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(25,212,180,.6);animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(25,212,180,.5)}70%{box-shadow:0 0 0 13px rgba(25,212,180,0)}100%{box-shadow:0 0 0 0 rgba(25,212,180,0)}}
+  .headline{font-family:var(--disp);font-weight:600;font-size:clamp(48px,7vw,108px);line-height:.92;letter-spacing:-.01em;text-transform:uppercase}
+  .headline .acc{font-family:var(--serif);font-style:italic;font-weight:600;text-transform:none;color:var(--orange);letter-spacing:-.005em}
+  .sub{margin-top:24px;color:var(--muted);font-size:clamp(15px,1.3vw,18px);line-height:1.55;max-width:38ch}
+  .cta-row{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;padding:15px 28px;border-radius:100px;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}
+  .btn-primary{background:var(--orange);color:#160a02}.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(255,106,26,.4)}
+  .btn-ghost{border:1px solid rgba(255,255,255,.2)}.btn-ghost:hover{border-color:var(--ink);transform:translateY(-2px)}
+  @media(max-width:860px){.copy{left:0;right:0;top:auto;bottom:8vh;transform:none;text-align:center;padding:0 22px;max-width:none}.eyebrow,.cta-row{justify-content:center}}
+
+  /* details */
+  .sidetag{position:absolute;right:32px;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;z-index:10;font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted)}
+  .chips{position:absolute;left:6vw;bottom:32px;z-index:10;display:flex;gap:10px;align-items:center}
+  .chips small{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-right:6px}
+  .chip{width:17px;height:17px;border-radius:50%;border:1px solid rgba(255,255,255,.25)}
+  .scrollcue{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:10;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+  .scrollcue .bar{width:1px;height:38px;background:linear-gradient(var(--teal),transparent);animation:drip 1.8s ease-in-out infinite}
+  @keyframes drip{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}46%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+  @media(max-width:860px){.sidetag,.chips{display:none}}
+
+  /* a spacer section so there's somewhere to land after the pinned scrub */
+  .after{height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 8vw;
+    background:linear-gradient(180deg,#0a0c12,#0f1320)}
+  .after h2{font-family:var(--disp);font-weight:600;font-size:clamp(34px,5vw,72px);line-height:1.02;text-transform:uppercase;max-width:16ch}
+  .after h2 .acc{font-family:var(--serif);font-style:italic;text-transform:none;color:var(--teal)}
+
+  [data-in]{opacity:0}
+</style>
+</head>
+<body>
+
+  <!-- OVERTURE -->
+  <div class="intro" id="intro">
+    <svg viewBox="0 0 100 100" fill="none">
+      <defs>
+        <linearGradient id="g" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stop-color="#19d4b4"/><stop offset="0.5" stop-color="#ff6a1a"/><stop offset="1" stop-color="#2b7bff"/>
+        </linearGradient>
+      </defs>
+      <circle class="ipath" cx="50" cy="50" r="45" stroke="url(#g)" stroke-width="2.5"/>
+      <path class="ipath" d="M28 58 L50 33 L72 58" stroke="url(#g)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="ipath" d="M28 71 L50 46 L72 71" stroke="#FAF0DC" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+    </svg>
+    <div class="ilabel">Wear Your Heritage</div>
+    <div class="iload" id="iload">Loading 0%</div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <canvas id="seq"></canvas>
+    <div class="grain"></div>
+
+    <nav class="nav" data-in>
+      <div class="lockup"><img src="assets/logo.svg" alt="Bathu"><span class="wm">BATHU</span></div>
+      <div class="nav-mid"><a href="#">Men</a><a href="#">Women</a><a href="#">New Drop</a><a href="#">Our Story</a></div>
+      <div class="bag"><span class="dot"></span> Bag (2)</div>
+    </nav>
+
+    <div class="copy">
+      <div class="eyebrow" data-in><span class="pulse"></span> New Drop — Heritage '26</div>
+      <h1 class="headline" data-in>Wear your<br><span class="acc">heritage.</span></h1>
+      <p class="sub" data-in>The new mesh silhouette — woven with a story, soled in colour. Scroll to turn it over.</p>
+      <div class="cta-row" data-in>
+        <a href="#" class="btn btn-primary">Shop the drop →</a>
+        <a href="#" class="btn btn-ghost">Watch the film</a>
+      </div>
+    </div>
+
+    <div class="sidetag" data-in>Est. 2015 · Johannesburg</div>
+    <div class="chips" data-in>
+      <small>Colourway</small>
+      <span class="chip" style="background:#e9e4d6"></span>
+      <span class="chip" style="background:var(--orange)"></span>
+      <span class="chip" style="background:var(--teal)"></span>
+      <span class="chip" style="background:var(--blue)"></span>
+    </div>
+    <div class="scrollcue" id="scrollcue" data-in>Scroll<div class="bar"></div></div>
+  </section>
+
+  <section class="after">
+    <h2>Built for the streets that <span class="acc">made us.</span></h2>
+  </section>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    /* ---- canvas frame scrub ---- */
+    const FRAME_COUNT = 121;
+    const framePath = i => `assets/frames/f_${String(i).padStart(3,"0")}.jpg`;
+    const canvas = document.getElementById("seq");
+    const ctx = canvas.getContext("2d");
+    const images = [];
+    const state = { frame: 0 };
+
+    function sizeCanvas(){
+      const dpr = Math.min(window.devicePixelRatio||1, 2);
+      canvas.width = innerWidth*dpr; canvas.height = innerHeight*dpr;
+      canvas.style.width = innerWidth+"px"; canvas.style.height = innerHeight+"px";
+      render();
+    }
+    function render(){
+      const img = images[state.frame];
+      if(!img || !img.complete) return;
+      const cw=canvas.width, ch=canvas.height, ir=img.width/img.height, cr=cw/ch;
+      let dw,dh,dx,dy;
+      if(cr>ir){ dw=cw; dh=cw/ir; dx=0; dy=(ch-dh)/2; } else { dh=ch; dw=ch*ir; dy=0; dx=(cw-dw)/2; }
+      ctx.clearRect(0,0,cw,ch); ctx.drawImage(img,dx,dy,dw,dh);
+    }
+
+    /* ---- overture: draw the logo while frames preload ---- */
+    const introTl = gsap.timeline();
+    introTl.to(".intro .ipath", { strokeDashoffset:0, duration:1.3, ease:"power2.inOut", stagger:.12 })
+           .to(".intro .ilabel", { opacity:1, duration:.6 }, "-=0.5");
+
+    let loaded = 0;
+    const iload = document.getElementById("iload");
+    for(let i=1;i<=FRAME_COUNT;i++){
+      const img = new Image();
+      img.src = framePath(i);
+      img.onload = img.onerror = () => {
+        loaded++;
+        iload.textContent = "Loading " + Math.round(loaded/FRAME_COUNT*100) + "%";
+        if(loaded===FRAME_COUNT) ready();
+      };
+      images[i-1]=img;
+    }
+
+    let started=false;
+    function ready(){
+      if(started) return; started=true;
+      sizeCanvas();
+      window.addEventListener("resize", ()=>{ sizeCanvas(); ScrollTrigger.refresh(); });
+
+      // wait for the logo draw to finish, then reveal the hero
+      introTl.eventCallback("onComplete", reveal);
+      if(introTl.progress()===1) reveal();
+    }
+
+    function reveal(){
+      gsap.to("#intro", { opacity:0, scale:1.04, duration:.8, ease:"power2.inOut",
+        onComplete:()=>document.getElementById("intro").style.display="none" });
+
+      // hero entrance
+      gsap.timeline({ delay:.35, defaults:{ ease:"power3.out" } })
+        .to(".nav", { opacity:1, duration:.7 })
+        .from(".nav .lockup", { y:-16, opacity:0, duration:.6 }, "<")
+        .to(".eyebrow",  { opacity:1, duration:.6 }, "-=0.3")
+        .from(".eyebrow", { y:18, duration:.6 }, "<")
+        .to(".headline", { opacity:1, duration:.8 }, "-=0.4")
+        .from(".headline",{ y:34, duration:.8 }, "<")
+        .to(".sub",      { opacity:1, duration:.6 }, "-=0.5")
+        .from(".sub",    { y:22, duration:.6 }, "<")
+        .to(".cta-row",  { opacity:1, duration:.6 }, "-=0.45")
+        .from(".cta-row",{ y:22, duration:.6 }, "<")
+        .to([".sidetag",".chips",".scrollcue"], { opacity:1, duration:.6, stagger:.12 }, "-=0.4");
+
+      initScrub();
+    }
+
+    function initScrub(){
+      const tl = gsap.timeline({
+        scrollTrigger:{ trigger:"#hero", start:"top top", end:"+=260%", pin:true, scrub:1 }
+      });
+      // spine — scrub the orbit
+      tl.to(state, { frame:FRAME_COUNT-1, snap:"frame", ease:"none", onUpdate:render }, 0);
+      // copy drifts up & out as the shoe turns; scroll cue leaves immediately
+      tl.to("#scrollcue", { opacity:0, duration:.06 }, 0.02)
+        .to(".copy", { yPercent:-18, opacity:0, ease:"none", duration:.55 }, 0.12)
+        .to(".eyebrow", {}, 0); // no-op keeps timeline tidy
+      ScrollTrigger.refresh();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# tooling
+.vercel/
+node_modules/
+.DS_Store
+
+# heavy unused master — page uses the JPG frame sequence, not the video
+assets/orbit.mp4
+
+.vercel
